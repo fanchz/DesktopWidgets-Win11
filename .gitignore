@@ -1,0 +1,26 @@
+# .NET 8 / Visual Studio / Rider build artifacts
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+*.log
+*.tmp
+
+# Local secrets & runtime user data (stored in %AppData%\DesktopWidgets, ignored if placed here)
+credentials.json
+settings.json
+calendar_cache.json
+notes.txt
+GoogleCalendarToken/
+custom_clock_font.ttf
+
+# Archives & temporary design previews
+*.zip
+*.png
+*.gif
+!Assets/**/*.png
+!docs/preview.png
+!docs/preview.gif

@@ -1,0 +1,103 @@
+<widgets:WidgetWindowBase
+    x:Class="DesktopWidgets.Widgets.SearchWidget"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:widgets="clr-namespace:DesktopWidgets.Widgets"
+    Title="SearchWidget"
+    Width="380"
+    Height="52"
+    SnapsToDevicePixels="True"
+    UseLayoutRounding="True"
+    FontFamily="Segoe UI Variable Text, Segoe UI">
+
+    <Border x:Name="CardBorder" CornerRadius="8" BorderThickness="0" Background="#01000000" Padding="10,0">
+        <Grid VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Clickable search engine badge -->
+            <Button
+                x:Name="EngineBtn"
+                Grid.Column="0"
+                Background="{DynamicResource ThemeControlBgBrush}"
+                Foreground="{DynamicResource ThemeTextPrimary}"
+                BorderThickness="0"
+                Padding="9,4"
+                Margin="0,0,10,0"
+                FontSize="11.5"
+                FontWeight="SemiBold"
+                Cursor="Hand"
+                Click="EngineBtn_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ThemeControlHoverBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <!-- Search box -->
+            <Grid Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock
+                    x:Name="PlaceholderText"
+                    Text="Search the web..."
+                    FontSize="13.5"
+                    Foreground="{DynamicResource ThemeTextMuted}"
+                    VerticalAlignment="Center"
+                    IsHitTestVisible="False" />
+                <TextBox
+                    x:Name="QueryBox"
+                    Background="Transparent"
+                    Foreground="{DynamicResource ThemeTextPrimary}"
+                    BorderThickness="0"
+                    FontSize="13.5"
+                    CaretBrush="{DynamicResource ThemeCaretBrush}"
+                    SelectionBrush="{DynamicResource ThemeSelectionBrush}"
+                    VerticalContentAlignment="Center"
+                    TextChanged="QueryBox_TextChanged"
+                    KeyDown="QueryBox_KeyDown" />
+            </Grid>
+
+            <!-- Search button -->
+            <Button
+                x:Name="GoBtn"
+                Grid.Column="2"
+                Width="30"
+                Height="30"
+                Margin="6,0,0,0"
+                Background="Transparent"
+                BorderThickness="0"
+                Cursor="Hand"
+                Click="GoBtn_Click">
+                <Path Data="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" Fill="{DynamicResource ThemeIconBrush}" Stretch="Uniform" Width="15" Height="15" />
+            </Button>
+
+            <Path
+                x:Name="ResizeGripVisual"
+                Grid.Column="2"
+                Data="M10,1 L1,10 M10,5 L5,10"
+                Stroke="{DynamicResource ThemeResizeGripBrush}" StrokeThickness="1.3"
+                StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                Width="10" Height="10" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                Margin="0,0,-6,-6" Opacity="0" IsHitTestVisible="False" />
+
+            <Border
+                x:Name="SizeBadge"
+                Grid.Column="1" Grid.ColumnSpan="2"
+                HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                Margin="0,0,-2,-2" Padding="6,2" CornerRadius="5"
+                Background="{DynamicResource ThemeSizeBadgeBg}" Visibility="Collapsed" IsHitTestVisible="False">
+                <TextBlock x:Name="SizeBadgeText" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource ThemeSizeBadgeFg}" />
+            </Border>
+        </Grid>
+    </Border>
+</widgets:WidgetWindowBase>

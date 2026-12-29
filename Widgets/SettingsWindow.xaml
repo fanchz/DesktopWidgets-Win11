@@ -1,0 +1,183 @@
+<Window
+    x:Class="DesktopWidgets.Widgets.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Settings — Desktop Widgets"
+    Width="490"
+    SizeToContent="Height"
+    MaxHeight="780"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterScreen"
+    WindowStyle="None"
+    AllowsTransparency="False"
+    Background="Transparent"
+    FontFamily="Segoe UI Variable Text, Segoe UI">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome
+            CaptionHeight="0"
+            CornerRadius="8"
+            GlassFrameThickness="-1"
+            ResizeBorderThickness="0"
+            UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Border x:Name="DialogBorder" CornerRadius="8" BorderThickness="1" BorderBrush="{DynamicResource ThemeCardEdgeBrush}" Background="#01000000" Padding="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,12" MouseLeftButtonDown="Header_MouseLeftButtonDown" Background="Transparent">
+                <TextBlock x:Name="HeaderTitle" Text="Widget Settings" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" />
+                <Button Content="✕" HorizontalAlignment="Right" Width="28" Height="28" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource ThemeTextSecondary}" Style="{StaticResource ThemeDialogButton}" Click="Cancel_Click" FontSize="13" Padding="0" />
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="600">
+                <StackPanel Margin="0,0,6,0">
+                    <!-- Language, Color Scheme, Background Style, Corners, Glass -->
+                    <Border CornerRadius="10" Background="{DynamicResource ThemeSectionBgBrush}" BorderBrush="{DynamicResource ThemeSectionBorderBrush}" BorderThickness="1" Padding="12,10" Margin="0,0,0,10">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,8">
+                                <TextBlock x:Name="LanguageLabel" Text="Language" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="12.5" FontWeight="Medium" VerticalAlignment="Center" />
+                                <ComboBox x:Name="LanguageCombo" Width="185" HorizontalAlignment="Right" SelectionChanged="LanguageCombo_SelectionChanged" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,8">
+                                <TextBlock x:Name="ColorSchemeLabel" Text="Theme" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="12.5" FontWeight="Medium" VerticalAlignment="Center" />
+                                <ComboBox x:Name="ColorSchemeCombo" Width="185" HorizontalAlignment="Right" SelectionChanged="ColorScheme_Changed" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,8">
+                                <TextBlock x:Name="BackgroundStyleLabel" Text="Background style" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="12.5" FontWeight="Medium" VerticalAlignment="Center" />
+                                <ComboBox x:Name="BackgroundStyleCombo" Width="185" HorizontalAlignment="Right" SelectionChanged="ThemePreview_Changed" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,8">
+                                <TextBlock x:Name="CornerLabel" Text="Corner rounding" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="12.5" FontWeight="Medium" VerticalAlignment="Center" />
+                                <ComboBox x:Name="CornerCombo" Width="185" HorizontalAlignment="Right" SelectionChanged="ThemePreview_Changed" />
+                            </Grid>
+
+                            <Grid x:Name="GlassRow" Margin="0,0,0,2">
+                                <TextBlock x:Name="GlassLabel" Text="Glass opacity" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="12.5" FontWeight="Medium" />
+                                <TextBlock x:Name="GlassOpacityValueText" Text="18%" Foreground="{DynamicResource ThemeTextSecondary}" FontSize="12" HorizontalAlignment="Right" />
+                            </Grid>
+                            <Slider x:Name="GlassOpacitySlider" Minimum="4" Maximum="70" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="ThemePreview_Changed" Cursor="Hand" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- All 7 Active Widgets -->
+                    <Border CornerRadius="10" Background="{DynamicResource ThemeSectionBgBrush}" BorderBrush="{DynamicResource ThemeSectionBorderBrush}" BorderThickness="1" Padding="12,10" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock x:Name="WidgetsSectionLabel" Text="Active widgets" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="13" FontWeight="Medium" Margin="0,0,0,8" />
+                            <UniformGrid Columns="2">
+                                <CheckBox x:Name="ShowClockCheck" Content="Clock" FontSize="12.5" Margin="0,0,0,6" />
+                                <CheckBox x:Name="ShowMediaCheck" Content="Media Player" FontSize="12.5" Margin="0,0,0,6" />
+                                <CheckBox x:Name="ShowCalendarCheck" Content="Google Calendar" FontSize="12.5" Margin="0,0,0,6" />
+                                <CheckBox x:Name="ShowBatteryCheck" Content="Battery Monitor" FontSize="12.5" Margin="0,0,0,6" />
+                                <CheckBox x:Name="ShowNotesCheck" Content="Quick Notes" FontSize="12.5" Margin="0,0,0,6" />
+                                <CheckBox x:Name="ShowSearchCheck" Content="Web Search" FontSize="12.5" Margin="0,0,0,6" />
+                                <CheckBox x:Name="ShowSysMonCheck" Content="System Monitor" FontSize="12.5" />
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Clock Customization -->
+                    <Border CornerRadius="10" Background="{DynamicResource ThemeSectionBgBrush}" BorderBrush="{DynamicResource ThemeSectionBorderBrush}" BorderThickness="1" Padding="12,10" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock x:Name="ClockSectionLabel" Text="Clock appearance" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="13" FontWeight="Medium" Margin="0,0,0,8" />
+
+                            <Grid Margin="0,0,0,8">
+                                <TextBlock x:Name="ClockStyleLabel" Text="Style" Foreground="{DynamicResource ThemeTextSecondary}" FontSize="12.5" VerticalAlignment="Center" />
+                                <ComboBox x:Name="ClockStyleCombo" Width="185" HorizontalAlignment="Right" SelectionChanged="ClockStyle_Changed" />
+                            </Grid>
+
+                            <UniformGrid Columns="2" Margin="0,0,0,8">
+                                <CheckBox x:Name="Clock24HourCheck" Content="24-hour format" FontSize="12.5" Checked="ClockStyle_Changed" Unchecked="ClockStyle_Changed" />
+                                <CheckBox x:Name="ClockShowSecondsCheck" Content="Show seconds" FontSize="12.5" Checked="ClockStyle_Changed" Unchecked="ClockStyle_Changed" />
+                            </UniformGrid>
+                            <CheckBox x:Name="ClockAllowMoveCheck" Content="Allow moving clock" FontSize="12.5" Margin="0,0,0,8" />
+
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ComboBox x:Name="ClockFontCombo" Grid.Column="0" Margin="0,0,8,0" MaxDropDownHeight="260" SelectionChanged="ClockStyle_Changed" />
+                                <Button x:Name="BrowseFontBtn" Grid.Column="1" Content=".ttf..." Padding="12,5" Style="{StaticResource ThemeDialogButton}" Click="BrowseFont_Click" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,8">
+                                <TextBlock x:Name="ClockColorLabel" Text="Color" Foreground="{DynamicResource ThemeTextSecondary}" FontSize="12.5" VerticalAlignment="Center" />
+                                <StackPanel x:Name="ClockSwatchesHost" Orientation="Horizontal" HorizontalAlignment="Right" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,2">
+                                <TextBlock x:Name="ClockScaleLabel" Text="Size" Foreground="{DynamicResource ThemeTextSecondary}" FontSize="12.5" />
+                                <TextBlock x:Name="ClockScaleValueText" Text="100%" Foreground="{DynamicResource ThemeTextSecondary}" FontSize="12" HorizontalAlignment="Right" />
+                            </Grid>
+                            <Slider x:Name="ClockScaleSlider" Minimum="70" Maximum="130" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="ClockStyle_Changed" Cursor="Hand" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Behavior, Search & Startup -->
+                    <Border CornerRadius="10" Background="{DynamicResource ThemeSectionBgBrush}" BorderBrush="{DynamicResource ThemeSectionBorderBrush}" BorderThickness="1" Padding="12,10" Margin="0,0,0,10">
+                        <StackPanel>
+                            <CheckBox x:Name="LockWidgetsCheck" Content="Lock widget positions" FontSize="12.5" Margin="0,0,0,7" />
+                            <CheckBox x:Name="SnapToGridCheck" Content="Soft snap to grid and screen edges" FontSize="12.5" Margin="0,0,0,5" />
+                            <StackPanel Orientation="Horizontal" Margin="24,0,0,7">
+                                <TextBlock x:Name="GridStepLabel" Text="Grid step (px):" Foreground="{DynamicResource ThemeTextSecondary}" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBox x:Name="GridSizeBox" Width="54" Padding="5,2" Background="{DynamicResource ThemeInputBgBrush}" Foreground="{DynamicResource ThemeTextPrimary}" BorderBrush="{DynamicResource ThemeControlBorderBrush}" BorderThickness="1" TextAlignment="Center" CaretBrush="{DynamicResource ThemeCaretBrush}" SelectionBrush="{DynamicResource ThemeSelectionBrush}" />
+                            </StackPanel>
+                            <CheckBox x:Name="ShowMediaProgressBarCheck" Content="Show media progress bar" FontSize="12.5" Margin="0,0,0,7" />
+                            <CheckBox x:Name="AutoHideMediaCheck" Content="Auto-hide media widget when idle" FontSize="12.5" Margin="0,0,0,7" />
+                            <Grid Margin="0,0,0,7">
+                                <TextBlock x:Name="SearchEngineLabel" Text="Search engine" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="12.5" VerticalAlignment="Center" />
+                                <ComboBox x:Name="SearchEngineCombo" Width="155" HorizontalAlignment="Right" />
+                            </Grid>
+                            <CheckBox x:Name="StartupCheck" Content="Start with Windows" FontSize="12.5" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Google Calendar -->
+                    <Border CornerRadius="10" Background="{DynamicResource ThemeSectionBgBrush}" BorderBrush="{DynamicResource ThemeSectionBorderBrush}" BorderThickness="1" Padding="12,10" Margin="0,0,0,10">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,8">
+                                <TextBlock x:Name="CalendarSectionLabel" Text="Google Calendar" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="13" FontWeight="Medium" />
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <TextBlock x:Name="CalendarRefreshLabel" Text="Refresh (min):" Foreground="{DynamicResource ThemeTextSecondary}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                    <TextBox x:Name="CalendarRefreshBox" Width="40" Padding="4,2" Background="{DynamicResource ThemeInputBgBrush}" Foreground="{DynamicResource ThemeTextPrimary}" BorderBrush="{DynamicResource ThemeControlBorderBrush}" BorderThickness="1" TextAlignment="Center" CaretBrush="{DynamicResource ThemeCaretBrush}" SelectionBrush="{DynamicResource ThemeSelectionBrush}" />
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel x:Name="CalendarsChecklistHost" />
+                            <TextBlock x:Name="NoCalendarsText" Text="Connect Google Calendar in the widget to pick calendars." Foreground="{DynamicResource ThemeTextMuted}" FontSize="11.5" TextWrapping="Wrap" Visibility="Collapsed" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Battery & Alerts -->
+                    <Border CornerRadius="10" Background="{DynamicResource ThemeSectionBgBrush}" BorderBrush="{DynamicResource ThemeSectionBorderBrush}" BorderThickness="1" Padding="12,10" Margin="0,0,0,4">
+                        <StackPanel>
+                            <CheckBox x:Name="HideDisconnectedCheck" Content="Hide offline battery devices" FontSize="12.5" Margin="0,0,0,7" />
+                            <Grid Margin="0,0,0,7">
+                                <CheckBox x:Name="LowBatteryAlertCheck" Content="Low battery notifications" FontSize="12.5" VerticalAlignment="Center" />
+                                <ComboBox x:Name="LowBatteryThresholdCombo" Width="76" HorizontalAlignment="Right" />
+                            </Grid>
+                            <CheckBox x:Name="DualSenseFullBtCheck" Content="DualSense: full Bluetooth reports (0x05)" FontSize="12.5" Margin="0,0,0,4" />
+                            <TextBlock x:Name="DualSenseHintText" Text="Enabled by default to read battery over Bluetooth. Disable if an older DirectInput game stops seeing the controller." Foreground="{DynamicResource ThemeTextMuted}" FontSize="11" TextWrapping="Wrap" Margin="24,0,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Row="2" Margin="0,14,0,0">
+                <Button x:Name="ResetBtn" Content="Reset positions" HorizontalAlignment="Left" Padding="12,7" Style="{StaticResource ThemeDialogButton}" Click="ResetPositions_Click" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="CancelBtn" Content="Cancel" Padding="14,7" Margin="0,0,8,0" Style="{StaticResource ThemeDialogButton}" Click="Cancel_Click" />
+                    <Button x:Name="SaveBtn" Content="Save" Padding="16,7" Style="{StaticResource ThemeAccentButton}" Click="Save_Click" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

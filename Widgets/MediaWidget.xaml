@@ -1,0 +1,330 @@
+<widgets:WidgetWindowBase
+    x:Class="DesktopWidgets.Widgets.MediaWidget"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:widgets="clr-namespace:DesktopWidgets.Widgets"
+    Title="MediaWidget"
+    Width="260"
+    Height="330"
+    SnapsToDevicePixels="True"
+    UseLayoutRounding="True"
+    FontFamily="Segoe UI Variable Text, Segoe UI">
+
+    <Window.Resources>
+        <Style x:Key="TransportIconButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Width" Value="34" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="9">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ThemeControlHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ThemeControlPressedBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- Borderless frosted Acrylic card with adaptive Vertical / Horizontal layout -->
+    <Border
+        x:Name="CardBorder"
+        CornerRadius="8"
+        BorderThickness="0"
+        Background="#01000000"
+        Padding="14,12">
+        <Grid>
+            <!-- Idle State -->
+            <StackPanel
+                x:Name="IdlePanel"
+                Orientation="Horizontal"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Visibility="Visible">
+                <Border
+                    Width="40"
+                    Height="40"
+                    CornerRadius="10"
+                    Background="{DynamicResource ThemeCoverPlaceholderBg}"
+                    Margin="0,0,12,0">
+                    <Path
+                        Data="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"
+                        Fill="{DynamicResource ThemeIconBrush}"
+                        Stretch="Uniform"
+                        Width="16"
+                        Height="16"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center" />
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="IdleTitleText" Text="Nothing playing" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource ThemeTextPrimary}" />
+                    <TextBlock x:Name="IdleHintText" Text="Start Yandex Music or any player" FontSize="11.5" Foreground="{DynamicResource ThemeTextMuted}" Margin="0,2,0,0" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- VERTICAL MODE (Win11 notification shade style) -->
+            <Grid x:Name="VerticalLayout" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Source header -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                    <Border Width="18" Height="18" CornerRadius="4.5" Background="#0F0F12" Margin="0,0,8,0">
+                        <Grid>
+                            <Path x:Name="VertYandexGlyph"
+                                  Data="M9,1 L10.2,6.2 L14.5,2.5 L11.4,7.3 L17,7.2 L11.8,9.3 L16.2,12.8 L10.7,10.7 L11.2,16.5 L8.9,11.3 L6.2,16 L7.3,10.6 L2,11.8 L6.6,8.9 L1.6,5.8 L7.4,7.1 L5.6,1.8 L8.5,6.4 Z"
+                                  Fill="#FFD426" Stretch="Uniform" Width="12" Height="12"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Path x:Name="VertGenericGlyph"
+                                  Data="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"
+                                  Fill="#E0ECFF" Stretch="Uniform" Width="10" Height="10"
+                                  Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <TextBlock x:Name="VertSourceText" Text="Яндекс Музыка" FontSize="12" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <!-- Razor-sharp rounded square album cover using ImageBrush clip -->
+                <Border
+                    x:Name="VertCoverBorder"
+                    Grid.Row="1"
+                    Width="240"
+                    Height="240"
+                    CornerRadius="12"
+                    Background="{DynamicResource ThemeCoverPlaceholderBg}"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Margin="0,2,0,10">
+                    <Grid>
+                        <Path x:Name="VertCoverPlaceholder"
+                              Data="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"
+                              Fill="{DynamicResource ThemeTextMuted}" Stretch="Uniform" Width="42" Height="42"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Rectangle x:Name="VertCoverRect" RadiusX="12" RadiusY="12" RenderOptions.BitmapScalingMode="HighQuality">
+                            <Rectangle.Fill>
+                                <ImageBrush x:Name="VertCoverBrush" Stretch="UniformToFill" />
+                            </Rectangle.Fill>
+                        </Rectangle>
+                    </Grid>
+                </Border>
+
+                <!-- Centered info + seek bar + transport buttons -->
+                <StackPanel Grid.Row="2" VerticalAlignment="Bottom">
+                    <Grid x:Name="VertTitleViewport" ClipToBounds="True" Height="22">
+                        <TextBlock
+                            x:Name="VertTitleText"
+                            Text="Track Title"
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            Foreground="{DynamicResource ThemeTextPrimary}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            TextTrimming="CharacterEllipsis">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform x:Name="VertTitleMarquee" X="0" />
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </Grid>
+
+                    <TextBlock
+                        x:Name="VertArtistText"
+                        Text="Artist"
+                        FontSize="12.5"
+                        Foreground="{DynamicResource ThemeTextSecondary}"
+                        HorizontalAlignment="Center"
+                        TextTrimming="CharacterEllipsis"
+                        Margin="0,1,0,0" />
+
+                    <StackPanel x:Name="VertTimelinePanel" Margin="0,8,0,0" Visibility="Collapsed">
+                        <Grid
+                            x:Name="VertSeekHit"
+                            Height="12"
+                            Background="Transparent"
+                            Cursor="Hand"
+                            PreviewMouseLeftButtonDown="SeekTrack_MouseLeftButtonDown"
+                            PreviewMouseMove="SeekTrack_MouseMove"
+                            PreviewMouseLeftButtonUp="SeekTrack_MouseLeftButtonUp"
+                            LostMouseCapture="SeekTrack_LostMouseCapture"
+                            MouseEnter="SeekTrack_MouseEnter"
+                            MouseLeave="SeekTrack_MouseLeave"
+                            SizeChanged="SeekTrack_SizeChanged">
+                            <Border Height="3" CornerRadius="1.5" Background="{DynamicResource ThemeTrackBgBrush}" VerticalAlignment="Center" />
+                            <Border x:Name="VertSeekFill" Height="3" CornerRadius="1.5" Background="{DynamicResource ThemeSeekFillBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" Width="0" />
+                            <Ellipse x:Name="VertSeekThumb" Width="9" Height="9" Fill="{DynamicResource ThemeSeekFillBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" Opacity="0" IsHitTestVisible="False">
+                                <Ellipse.RenderTransform>
+                                    <TranslateTransform x:Name="VertSeekThumbTransform" X="0" />
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                        </Grid>
+                        <Grid>
+                            <TextBlock x:Name="VertPosText" Text="0:00" FontSize="10" Foreground="{DynamicResource ThemeTextMuted}" HorizontalAlignment="Left" />
+                            <TextBlock x:Name="VertDurText" Text="0:00" FontSize="10" Foreground="{DynamicResource ThemeTextMuted}" HorizontalAlignment="Right" />
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                        <Button Style="{StaticResource TransportIconButton}" Click="Previous_Click" ToolTip="Предыдущий трек">
+                            <Path Data="M6 6h2v12H6zm3.5 6l8.5 6V6z" Fill="{DynamicResource ThemeIconBrush}" Stretch="Uniform" Width="14" Height="14" />
+                        </Button>
+                        <Button Style="{StaticResource TransportIconButton}" Margin="18,0" Click="PlayPause_Click" ToolTip="Воспроизведение / Пауза">
+                            <Path x:Name="VertPlayPauseIcon" Data="M8 5v14l11-7z" Fill="{DynamicResource ThemeIconBrush}" Stretch="Uniform" Width="15" Height="15" />
+                        </Button>
+                        <Button Style="{StaticResource TransportIconButton}" Click="Next_Click" ToolTip="Следующий трек">
+                            <Path Data="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" Fill="{DynamicResource ThemeIconBrush}" Stretch="Uniform" Width="14" Height="14" />
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- HORIZONTAL / COMPACT MODE (wide & low height) -->
+            <Grid x:Name="HorizontalLayout" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border
+                    x:Name="HorizCoverBorder"
+                    Grid.Column="0"
+                    Width="92"
+                    Height="92"
+                    CornerRadius="10"
+                    Background="{DynamicResource ThemeCoverPlaceholderBg}"
+                    VerticalAlignment="Center"
+                    Margin="0,0,12,0">
+                    <Grid>
+                        <Path x:Name="HorizCoverPlaceholder"
+                              Data="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"
+                              Fill="{DynamicResource ThemeTextMuted}" Stretch="Uniform" Width="26" Height="26"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Rectangle x:Name="HorizCoverRect" RadiusX="10" RadiusY="10" RenderOptions.BitmapScalingMode="HighQuality">
+                            <Rectangle.Fill>
+                                <ImageBrush x:Name="HorizCoverBrush" Stretch="UniformToFill" />
+                            </Rectangle.Fill>
+                        </Rectangle>
+                    </Grid>
+                </Border>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <StackPanel x:Name="HorizSourceRow" Orientation="Horizontal" Margin="0,0,0,2">
+                        <Border Width="14" Height="14" CornerRadius="3.5" Background="#0F0F12" Margin="0,0,6,0">
+                            <Grid>
+                                <Path x:Name="HorizYandexGlyph"
+                                      Data="M9,1 L10.2,6.2 L14.5,2.5 L11.4,7.3 L17,7.2 L11.8,9.3 L16.2,12.8 L10.7,10.7 L11.2,16.5 L8.9,11.3 L6.2,16 L7.3,10.6 L2,11.8 L6.6,8.9 L1.6,5.8 L7.4,7.1 L5.6,1.8 L8.5,6.4 Z"
+                                      Fill="#FFD426" Stretch="Uniform" Width="9" Height="9"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Path x:Name="HorizGenericGlyph"
+                                      Data="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"
+                                      Fill="#E0ECFF" Stretch="Uniform" Width="8" Height="8"
+                                      Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <TextBlock x:Name="HorizSourceText" Text="Яндекс Музыка" FontSize="10.5" Foreground="{DynamicResource ThemeLinkBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <Grid x:Name="HorizTitleViewport" ClipToBounds="True" Height="20">
+                        <TextBlock
+                            x:Name="HorizTitleText"
+                            Text="Track Title"
+                            FontSize="13.5"
+                            FontWeight="SemiBold"
+                            Foreground="{DynamicResource ThemeTextPrimary}"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            TextTrimming="CharacterEllipsis">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform x:Name="HorizTitleMarquee" X="0" />
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </Grid>
+
+                    <TextBlock
+                        x:Name="HorizArtistText"
+                        Text="Artist"
+                        FontSize="11.5"
+                        Foreground="{DynamicResource ThemeTextSecondary}"
+                        TextTrimming="CharacterEllipsis"
+                        Margin="0,1,0,0" />
+
+                    <StackPanel x:Name="HorizTimelinePanel" Margin="0,5,0,0" Visibility="Collapsed">
+                        <Grid
+                            x:Name="HorizSeekHit"
+                            Height="10"
+                            Background="Transparent"
+                            Cursor="Hand"
+                            PreviewMouseLeftButtonDown="SeekTrack_MouseLeftButtonDown"
+                            PreviewMouseMove="SeekTrack_MouseMove"
+                            PreviewMouseLeftButtonUp="SeekTrack_MouseLeftButtonUp"
+                            LostMouseCapture="SeekTrack_LostMouseCapture"
+                            MouseEnter="SeekTrack_MouseEnter"
+                            MouseLeave="SeekTrack_MouseLeave"
+                            SizeChanged="SeekTrack_SizeChanged">
+                            <Border Height="2.5" CornerRadius="1.25" Background="{DynamicResource ThemeTrackBgBrush}" VerticalAlignment="Center" />
+                            <Border x:Name="HorizSeekFill" Height="2.5" CornerRadius="1.25" Background="{DynamicResource ThemeSeekFillBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" Width="0" />
+                            <Ellipse x:Name="HorizSeekThumb" Width="8" Height="8" Fill="{DynamicResource ThemeSeekFillBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" Opacity="0" IsHitTestVisible="False">
+                                <Ellipse.RenderTransform>
+                                    <TranslateTransform x:Name="HorizSeekThumbTransform" X="0" />
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="-6,2,0,0">
+                        <Button Style="{StaticResource TransportIconButton}" Width="28" Height="28" Click="Previous_Click" ToolTip="Предыдущий трек">
+                            <Path Data="M6 6h2v12H6zm3.5 6l8.5 6V6z" Fill="{DynamicResource ThemeIconBrush}" Stretch="Uniform" Width="12" Height="12" />
+                        </Button>
+                        <Button Style="{StaticResource TransportIconButton}" Width="28" Height="28" Margin="8,0" Click="PlayPause_Click" ToolTip="Воспроизведение / Пауза">
+                            <Path x:Name="HorizPlayPauseIcon" Data="M8 5v14l11-7z" Fill="{DynamicResource ThemeIconBrush}" Stretch="Uniform" Width="13" Height="13" />
+                        </Button>
+                        <Button Style="{StaticResource TransportIconButton}" Width="28" Height="28" Click="Next_Click" ToolTip="Следующий трек">
+                            <Path Data="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" Fill="{DynamicResource ThemeIconBrush}" Stretch="Uniform" Width="12" Height="12" />
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- Subtle bottom-left resize grip (hover) + live size badge (while resizing) -->
+            <Path
+                x:Name="ResizeGripVisual"
+                Data="M0,1 L10,11 M0,6 L5,11"
+                Stroke="{DynamicResource ThemeResizeGripBrush}"
+                StrokeThickness="1.5"
+                StrokeStartLineCap="Round"
+                StrokeEndLineCap="Round"
+                Width="11"
+                Height="11"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Margin="-6,0,0,-4"
+                Opacity="0"
+                IsHitTestVisible="False" />
+
+            <Border
+                x:Name="SizeBadge"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Margin="-2,0,0,-2"
+                Padding="7,3"
+                CornerRadius="6"
+                Background="{DynamicResource ThemeSizeBadgeBg}"
+                Visibility="Collapsed"
+                IsHitTestVisible="False">
+                <TextBlock x:Name="SizeBadgeText" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource ThemeSizeBadgeFg}" />
+            </Border>
+        </Grid>
+    </Border>
+</widgets:WidgetWindowBase>
